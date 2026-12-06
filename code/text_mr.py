@@ -1,14 +1,14 @@
-"""Text metamorphic rewrites M1-M3 used in the paper: GPT-6 Luna with the B3 prompts, and their check by a judge model.
+"""Text metamorphic relations M1-M3: rewrites by GPT-6 Luna, and their check by a judge model.
 
-    python code/text_mr_b3.py gen      # M1-M3 for all 933 texts via OpenRouter -> data/text_study/mr.jsonl (included)
-    python code/text_mr_b3.py judge    # Gemma 4 31B judge on the 150 checked rewrites -> data/text_study/judge_gemma.jsonl
-    python code/text_mr_b3.py summary  # meaning preserved / label kept per relation, from judge_gemma.jsonl
+    python code/text_mr.py gen         # M1-M3 for all 933 texts via OpenRouter -> data/text_study/mr.jsonl (included)
+    python code/text_mr.py judge    # Gemma 4 31B judge on the 150 checked rewrites -> data/text_study/judge_gemma.jsonl
+    python code/text_mr.py summary  # meaning preserved / label kept per relation, from judge_gemma.jsonl
 
 Generator: openai/gpt-6-luna on OpenRouter, reasoning off, no temperature parameter (the model takes none), max_tokens
 1500. The rewritten text is everything after "new text:" (text_study.mr_text). If the provider's content filter
 rejects a text, the item is retried; if it is still rejected, the row has raw "" and the original text is used.
-These prompts ask for one edit in every eligible sentence ("B3" edit budget; the same prompts are the default of
-pcs-annotator 2.1.0, pcs_annotator.transforms.text).
+Each prompt asks for one meaning-preserving edit in every eligible sentence and lists the safe forms; the same
+prompts are the default of pcs-annotator (pcs_annotator.transforms.text).
 
 Judge: google/gemma-4-31B-it served locally with vLLM (OpenAI-compatible endpoint, JUDGE_URL, default
 http://127.0.0.1:8011/v1), temperature 0, seed 0; if the reply has no answer tags within 64 tokens, asked again with 1024.

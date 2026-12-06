@@ -11,7 +11,4 @@ tree-sitter-cpp>=0.23
 requests>=2.31
 # Rebuilding the datasets (make_split.py, make_dedup.py, make_fresh.py, build_secvuleval_variants.ipynb)
 datasets>=3.0
-# Regenerating the text rewrites M1-M3: text_mr_b3.py uses requests (above); the first version's rewrites
-# (text_study.py mr) need a GPU and:
-# torch>=2.4
-# transformers>=4.45
+# Regenerating the text rewrites M1-M3 (text_mr.py) needs only requests (above)
