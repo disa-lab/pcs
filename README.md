@@ -160,7 +160,7 @@ seed, so fresh runs give close but not identical numbers.
 
 - `reproduce.sh` reruns the scoring only. The first localization run computes the line alignment for all cases and
   caches it in `data/juliet_locate_cwe/line_maps.pkl`.
-- Text rewrites are used as recorded. For 23 of the 2,799 rewrites the generator replied with a refusal message
+- Caveat: Text rewrites are used as recorded. For 23 of the 2,799 rewrites the generator replied with a refusal message
   instead of a rewrite; these are kept and were labelled like the others.
 - Rebuilding the SecVulEval sets needs the full transformed SecVulEval (`data/metamorphic_data/`, 158 MB, not
   included), which `build_secvuleval_variants.ipynb` regenerates.
