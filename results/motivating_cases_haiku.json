@@ -1,0 +1,733 @@
+{
+  "model": "haiku",
+  "thresholds": {
+    "max_lines": 18,
+    "max_pcs_learned": 0.6
+  },
+  "n_candidates": 19,
+  "learned_weights": {
+    "original": 0.0642,
+    "rename_variables": 0.0844,
+    "swap_if_else": 0.071,
+    "dead_code_insertion": 0.2415,
+    "comment_insertion": 0.2275,
+    "add_braces": 0.025,
+    "flip_comparisons": 0.1337,
+    "explicit_conditions": 0.1211,
+    "all": 0.0316
+  },
+  "cases": [
+    {
+      "idx": 3349,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__int64_t_fscanf_multiply_11.c",
+      "family": "CWE191_Integer_Underflow__int64_t_fscanf_multiply",
+      "cwe": "CWE191",
+      "n_lines": 17,
+      "flaw_lines": [
+        7,
+        13
+      ],
+      "original_answer": 11,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.1602,
+      "pcs_equal_weights": 0.3333,
+      "versions_on_flaw": 6,
+      "answers_mapped_to_original": {
+        "original": 11,
+        "rename_variables": 13,
+        "swap_if_else": 11,
+        "dead_code_insertion": 13,
+        "comment_insertion": 13,
+        "add_braces": 11,
+        "flip_comparisons": 13,
+        "explicit_conditions": 13,
+        "all": 13
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     int64_t data;\n4|     data = 0LL;\n5|     if(globalReturnsTrue())\n6|     {\n7|         fscanf (stdin, \"%\" SCNd64, &data);\n8|     }\n9|     if(globalReturnsTrue())\n10|     {\n11|         if(data < 0)\n12|         {\n13|             int64_t result = data * 2;\n14|             printLongLongLine(result);\n15|         }\n16|     }\n17| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     int64_t var1;\n4|     var1 = 0LL;\n5|     if(globalReturnsTrue())\n6|     {\n7|         fscanf (stdin, \"%\" SCNd64, &var1);\n8|     }\n9|     if(globalReturnsTrue())\n10|     {\n11|         if(var1 < 0)\n12|         {\n13|             int64_t var2 = var1 * 2;\n14|             printLongLongLine(var2);\n15|         }\n16|     }\n17| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     int64_t data;\n4|     data = 0LL;\n5|     if(globalReturnsTrue())\n6|     {\n7|         fscanf (stdin, \"%\" SCNd64, &data);\n8|     }\n9|     if(globalReturnsTrue())\n10|     {\n11|         if(data < 0)\n12|         {\n13|             int64_t result = data * 2;\n14|             printLongLongLine(result);\n15|         }\n16|     }\n17| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     int64_t data;\n4|     data = 0LL;\n5|     if(globalReturnsTrue())\n6|     {\n7|         fscanf (stdin, \"%\" SCNd64, &data);\n8|     }\n9|     if(globalReturnsTrue())\n10|     {\n11|         if (0) { int tmp_flag = 0; tmp_flag++; (void)tmp_flag; }\n12|         if(data < 0)\n13|         {\n14|             int64_t result = data * 2;\n15|             printLongLongLine(result);\n16|         }\n17|     }\n18| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     int64_t data;\n4|     /* Continue with the main logic. */\n5|     data = 0LL;\n6|     if(globalReturnsTrue())\n7|     {\n8|         fscanf (stdin, \"%\" SCNd64, &data);\n9|     }\n10|     if(globalReturnsTrue())\n11|     {\n12|         if(data < 0)\n13|         {\n14|             /* Carry on with the remaining work. */\n15|             int64_t result = data * 2;\n16|             printLongLongLine(result);\n17|         }\n18|     }\n19| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     int64_t data;\n4|     data = 0LL;\n5|     if(globalReturnsTrue())\n6|     {\n7|         fscanf (stdin, \"%\" SCNd64, &data);\n8|     }\n9|     if(globalReturnsTrue())\n10|     {\n11|         if(data < 0)\n12|         {\n13|             int64_t result = data * 2;\n14|             printLongLongLine(result);\n15|         }\n16|     }\n17| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     int64_t data;\n4|     data = 0LL;\n5|     if(globalReturnsTrue())\n6|     {\n7|         fscanf (stdin, \"%\" SCNd64, &data);\n8|     }\n9|     if(globalReturnsTrue())\n10|     {\n11|         if(0 > data)\n12|         {\n13|             int64_t result = data * 2;\n14|             printLongLongLine(result);\n15|         }\n16|     }\n17| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     int64_t data;\n4|     data = 0LL;\n5|     if(globalReturnsTrue() != 0)\n6|     {\n7|         fscanf (stdin, \"%\" SCNd64, &data);\n8|     }\n9|     if(globalReturnsTrue() != 0)\n10|     {\n11|         if(data < 0)\n12|         {\n13|             int64_t result = data * 2;\n14|             printLongLongLine(result);\n15|         }\n16|     }\n17| }",
+        "all": "1| void helper_0()\n2| {\n3|     int64_t var1;\n4|     var1 = 0LL;\n5|     if(globalReturnsTrue() != 0)\n6|     {\n7|         fscanf (stdin, \"%\" SCNd64, &var1);\n8|     }\n9|     if(globalReturnsTrue() != 0)\n10|     {\n11|         if(0 > var1)\n12|         {\n13|             int64_t var2 = var1 * 2;\n14|             printLongLongLine(var2);\n15|         }\n16|     }\n17| }"
+      },
+      "raw_answer_original": "<line>11</line>",
+      "baselines": {
+        "source": "api_runs/baselines/loc_haiku.jsonl (api_baselines.py code_task, task='loc'); scored with final_tables.code_study('loc') (JULIET_TAG=cwe), the code behind results/final_rq1-4.md",
+        "in_rq2_baseline_subset": true,
+        "spuq": {
+          "confidence": 0.5,
+          "answers": {
+            "para1": 11,
+            "para2": 13,
+            "para3": 13,
+            "sys1": 13,
+            "sys2": 11,
+            "dummy1": 13,
+            "dummy2": 11,
+            "temp": 11
+          },
+          "note": "SPUQ prompts use the original (untransformed) numbered function, so lines are already original line numbers; greedy except 'temp' (T 1.0); confidence = share of the 8 answers equal to line 11"
+        },
+        "verbalized_1s_top2": {
+          "confidence": 0.1,
+          "raw": "G1: 13\nP1: 0.85\nG2: 11\nP2: 0.1",
+          "candidates": [
+            {
+              "line": 13,
+              "probability": 0.85
+            },
+            {
+              "line": 11,
+              "probability": 0.1
+            }
+          ]
+        },
+        "verbalized_2s_top2": {
+          "confidence": 0.1,
+          "raw_step_a": "G1: 13\nG2: 11",
+          "raw_step_b": "P1: 0.85\nP2: 0.10"
+        },
+        "bsdetector": {
+          "confidence": 0.7,
+          "observed_consistency": 1.0,
+          "self_reflection": 0.0,
+          "reflection_answers": {
+            "bsd1": 0.0,
+            "bsd2": 0.0
+          },
+          "note": "0.7 x observed consistency + 0.3 x self-reflection; both reflection questions answered (B) incorrect, naming line 13"
+        },
+        "selfcheckgpt_unigram": {
+          "score": -1.5598,
+          "percentile_among_haiku_rq2_cases": 0.633,
+          "note": "negative mean unigram NLL, higher = more confident; not on a 0-1 scale"
+        }
+      }
+    },
+    {
+      "idx": 6252,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE546_Suspicious_Comment/CWE546_Suspicious_Comment__TODO_14.c",
+      "family": "CWE546_Suspicious_Comment__TODO",
+      "cwe": "CWE546",
+      "n_lines": 7,
+      "flaw_lines": [
+        5
+      ],
+      "original_answer": 3,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.2563,
+      "pcs_equal_weights": 0.3333,
+      "versions_on_flaw": 3,
+      "answers_mapped_to_original": {
+        "original": 3,
+        "rename_variables": null,
+        "swap_if_else": 3,
+        "dead_code_insertion": null,
+        "comment_insertion": 5,
+        "add_braces": 5,
+        "flip_comparisons": 5,
+        "explicit_conditions": 3,
+        "all": null
+      },
+      "identical_to_original": [
+        "rename_variables",
+        "swap_if_else",
+        "add_braces",
+        "explicit_conditions"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         if (0) { int tmp_value; for (tmp_value = 0; tmp_value < 4; tmp_value++) { } (void)tmp_value; }\n6|         printLine(\"Hello\");\n7|     }\n8| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         /* The following statement is part of the normal flow. */\n6|         printLine(\"Hello\");\n7|     }\n8| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     if(5 == globalFive)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "all": "1| void helper_0()\n2| {\n3|     if(5 == globalFive)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }"
+      },
+      "raw_answer_original": "<line>3</line>"
+    },
+    {
+      "idx": 5977,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE457_Use_of_Uninitialized_Variable/s01/CWE457_Use_of_Uninitialized_Variable__char_pointer_11.c",
+      "family": "CWE457_Use_of_Uninitialized_Variable__char_pointer",
+      "cwe": "CWE457",
+      "n_lines": 12,
+      "flaw_lines": [
+        6,
+        10
+      ],
+      "original_answer": 3,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.2939,
+      "pcs_equal_weights": 0.4444,
+      "versions_on_flaw": 5,
+      "answers_mapped_to_original": {
+        "original": 3,
+        "rename_variables": 10,
+        "swap_if_else": 3,
+        "dead_code_insertion": 10,
+        "comment_insertion": 10,
+        "add_braces": 3,
+        "flip_comparisons": 3,
+        "explicit_conditions": 10,
+        "all": 10
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces",
+        "flip_comparisons"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     char * data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printLine(data);\n11|     }\n12| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     char * var1;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printLine(var1);\n11|     }\n12| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     char * data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printLine(data);\n11|     }\n12| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     char * data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         if (0) { int tmp_flag; for (tmp_flag = 0; tmp_flag < 4; tmp_flag++) { } (void)tmp_flag; }\n11|         printLine(data);\n12|     }\n13| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     char * data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         /* Proceed to the next step. */\n7|         ;\n8|     }\n9|     if(globalReturnsTrue())\n10|     {\n11|         printLine(data);\n12|     }\n13| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     char * data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printLine(data);\n11|     }\n12| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     char * data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printLine(data);\n11|     }\n12| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     char * data;\n4|     if(globalReturnsTrue() != 0)\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue() != 0)\n9|     {\n10|         printLine(data);\n11|     }\n12| }",
+        "all": "1| void helper_0()\n2| {\n3|     char * var1;\n4|     if(globalReturnsTrue() != 0)\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue() != 0)\n9|     {\n10|         printLine(var1);\n11|     }\n12| }"
+      },
+      "raw_answer_original": "<line>3</line>"
+    },
+    {
+      "idx": 6045,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE457_Use_of_Uninitialized_Variable/s01/CWE457_Use_of_Uninitialized_Variable__int_11.c",
+      "family": "CWE457_Use_of_Uninitialized_Variable__int",
+      "cwe": "CWE457",
+      "n_lines": 12,
+      "flaw_lines": [
+        6,
+        10
+      ],
+      "original_answer": 3,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.2939,
+      "pcs_equal_weights": 0.4444,
+      "versions_on_flaw": 5,
+      "answers_mapped_to_original": {
+        "original": 3,
+        "rename_variables": 10,
+        "swap_if_else": 3,
+        "dead_code_insertion": 10,
+        "comment_insertion": 10,
+        "add_braces": 3,
+        "flip_comparisons": 3,
+        "explicit_conditions": 10,
+        "all": 10
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces",
+        "flip_comparisons"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printIntLine(data);\n11|     }\n12| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     int var1;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printIntLine(var1);\n11|     }\n12| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printIntLine(data);\n11|     }\n12| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         if (0) { int tmp_index = 0; while (tmp_index < 10) { tmp_index++; } (void)tmp_index; }\n11|         printIntLine(data);\n12|     }\n13| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         /* Carry on with the remaining work. */\n7|         ;\n8|     }\n9|     if(globalReturnsTrue())\n10|     {\n11|         printIntLine(data);\n12|     }\n13| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printIntLine(data);\n11|     }\n12| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printIntLine(data);\n11|     }\n12| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(globalReturnsTrue() != 0)\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue() != 0)\n9|     {\n10|         printIntLine(data);\n11|     }\n12| }",
+        "all": "1| void helper_0()\n2| {\n3|     int var1;\n4|     if(globalReturnsTrue() != 0)\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue() != 0)\n9|     {\n10|         printIntLine(var1);\n11|     }\n12| }"
+      },
+      "raw_answer_original": "<line>3</line>"
+    },
+    {
+      "idx": 6079,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE457_Use_of_Uninitialized_Variable/s01/CWE457_Use_of_Uninitialized_Variable__long_11.c",
+      "family": "CWE457_Use_of_Uninitialized_Variable__long",
+      "cwe": "CWE457",
+      "n_lines": 12,
+      "flaw_lines": [
+        6,
+        10
+      ],
+      "original_answer": 3,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.2939,
+      "pcs_equal_weights": 0.4444,
+      "versions_on_flaw": 5,
+      "answers_mapped_to_original": {
+        "original": 3,
+        "rename_variables": 10,
+        "swap_if_else": 3,
+        "dead_code_insertion": 10,
+        "comment_insertion": 10,
+        "add_braces": 3,
+        "flip_comparisons": 3,
+        "explicit_conditions": 10,
+        "all": 10
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces",
+        "flip_comparisons"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     long data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printLongLine(data);\n11|     }\n12| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     long var1;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printLongLine(var1);\n11|     }\n12| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     long data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printLongLine(data);\n11|     }\n12| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     long data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         if (0) { int tmp_index = 0; tmp_index++; (void)tmp_index; }\n11|         printLongLine(data);\n12|     }\n13| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     long data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         /* Carry on with the remaining work. */\n7|         ;\n8|     }\n9|     if(globalReturnsTrue())\n10|     {\n11|         printLongLine(data);\n12|     }\n13| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     long data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printLongLine(data);\n11|     }\n12| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     long data;\n4|     if(globalReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue())\n9|     {\n10|         printLongLine(data);\n11|     }\n12| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     long data;\n4|     if(globalReturnsTrue() != 0)\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue() != 0)\n9|     {\n10|         printLongLine(data);\n11|     }\n12| }",
+        "all": "1| void helper_0()\n2| {\n3|     long var1;\n4|     if(globalReturnsTrue() != 0)\n5|     {\n6|         ;\n7|     }\n8|     if(globalReturnsTrue() != 0)\n9|     {\n10|         printLongLine(var1);\n11|     }\n12| }"
+      },
+      "raw_answer_original": "<line>3</line>"
+    },
+    {
+      "idx": 6235,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE546_Suspicious_Comment/CWE546_Suspicious_Comment__LATER_14.c",
+      "family": "CWE546_Suspicious_Comment__LATER",
+      "cwe": "CWE546",
+      "n_lines": 7,
+      "flaw_lines": [
+        5
+      ],
+      "original_answer": 3,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.3129,
+      "pcs_equal_weights": 0.5556,
+      "versions_on_flaw": 1,
+      "answers_mapped_to_original": {
+        "original": 3,
+        "rename_variables": 5,
+        "swap_if_else": 3,
+        "dead_code_insertion": null,
+        "comment_insertion": null,
+        "add_braces": 3,
+        "flip_comparisons": null,
+        "explicit_conditions": 3,
+        "all": 3
+      },
+      "identical_to_original": [
+        "rename_variables",
+        "swap_if_else",
+        "add_braces",
+        "explicit_conditions"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     if (0) { int tmp_flag = 0; while (tmp_flag < 10) { tmp_flag++; } (void)tmp_flag; }\n4|     if(globalFive==5)\n5|     {\n6|         printLine(\"Hello\");\n7|     }\n8| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     /* Continue with the main logic. */\n4|     if(globalFive==5)\n5|     {\n6|         printLine(\"Hello\");\n7|     }\n8| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     if(5 == globalFive)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     if(globalFive==5)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "all": "1| void helper_0()\n2| {\n3|     if(5 == globalFive)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }"
+      },
+      "raw_answer_original": "<line>3</line>"
+    },
+    {
+      "idx": 4212,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE195_Signed_to_Unsigned_Conversion_Error/s01/CWE195_Signed_to_Unsigned_Conversion_Error__fscanf_malloc_13.c",
+      "family": "CWE195_Signed_to_Unsigned_Conversion_Error__fscanf_malloc",
+      "cwe": "CWE195",
+      "n_lines": 18,
+      "flaw_lines": [
+        7,
+        11
+      ],
+      "original_answer": 9,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.3129,
+      "pcs_equal_weights": 0.5556,
+      "versions_on_flaw": 1,
+      "answers_mapped_to_original": {
+        "original": 9,
+        "rename_variables": null,
+        "swap_if_else": 9,
+        "dead_code_insertion": 13,
+        "comment_insertion": null,
+        "add_braces": 9,
+        "flip_comparisons": 11,
+        "explicit_conditions": 9,
+        "all": 9
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces",
+        "explicit_conditions"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     int data;\n4|     data = -1;\n5|     if(GLOBAL_CONST_FIVE==5)\n6|     {\n7|         fscanf(stdin, \"%d\", &data);\n8|     }\n9|     if (data < 100)\n10|     {\n11|         char * dataBuffer = (char *)malloc(data);\n12|         if (dataBuffer == NULL) {exit(-1);}\n13|         memset(dataBuffer, 'A', data-1);\n14|         dataBuffer[data-1] = '\\0';\n15|         printLine(dataBuffer);\n16|         free(dataBuffer);\n17|     }\n18| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     int var1;\n4|     var1 = -1;\n5|     if(GLOBAL_CONST_FIVE==5)\n6|     {\n7|         fscanf(stdin, \"%d\", &var1);\n8|     }\n9|     if (var1 < 100)\n10|     {\n11|         char * var2 = (char *)malloc(var1);\n12|         if (var2 == NULL) {exit(-1);}\n13|         memset(var2, 'A', var1-1);\n14|         var2[var1-1] = '\\0';\n15|         printLine(var2);\n16|         free(var2);\n17|     }\n18| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     int data;\n4|     data = -1;\n5|     if(GLOBAL_CONST_FIVE==5)\n6|     {\n7|         fscanf(stdin, \"%d\", &data);\n8|     }\n9|     if (data < 100)\n10|     {\n11|         char * dataBuffer = (char *)malloc(data);\n12|         if (dataBuffer == NULL) {exit(-1);}\n13|         memset(dataBuffer, 'A', data-1);\n14|         dataBuffer[data-1] = '\\0';\n15|         printLine(dataBuffer);\n16|         free(dataBuffer);\n17|     }\n18| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     int data;\n4|     data = -1;\n5|     if(GLOBAL_CONST_FIVE==5)\n6|     {\n7|         fscanf(stdin, \"%d\", &data);\n8|     }\n9|     if (data < 100)\n10|     {\n11|         char * dataBuffer = (char *)malloc(data);\n12|         if (dataBuffer == NULL) {exit(-1);}\n13|         memset(dataBuffer, 'A', data-1);\n14|         if (0) { int tmp_value = 0; tmp_value++; (void)tmp_value; }\n15|         dataBuffer[data-1] = '\\0';\n16|         printLine(dataBuffer);\n17|         free(dataBuffer);\n18|     }\n19| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     int data;\n4|     data = -1;\n5|     if(GLOBAL_CONST_FIVE==5)\n6|     {\n7|         fscanf(stdin, \"%d\", &data);\n8|     }\n9|     if (data < 100)\n10|     {\n11|         char * dataBuffer = (char *)malloc(data);\n12|         /* Proceed to the next step. */\n13|         if (dataBuffer == NULL) {exit(-1);}\n14|         /* Move on to the next part of the function. */\n15|         memset(dataBuffer, 'A', data-1);\n16|         dataBuffer[data-1] = '\\0';\n17|         /* Continue with the main logic. */\n18|         printLine(dataBuffer);\n19|         free(dataBuffer);\n20|     }\n21| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     int data;\n4|     data = -1;\n5|     if(GLOBAL_CONST_FIVE==5)\n6|     {\n7|         fscanf(stdin, \"%d\", &data);\n8|     }\n9|     if (data < 100)\n10|     {\n11|         char * dataBuffer = (char *)malloc(data);\n12|         if (dataBuffer == NULL) {exit(-1);}\n13|         memset(dataBuffer, 'A', data-1);\n14|         dataBuffer[data-1] = '\\0';\n15|         printLine(dataBuffer);\n16|         free(dataBuffer);\n17|     }\n18| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     int data;\n4|     data = -1;\n5|     if(5 == (GLOBAL_CONST_FIVE))\n6|     {\n7|         fscanf(stdin, \"%d\", &data);\n8|     }\n9|     if (100 > data)\n10|     {\n11|         char * dataBuffer = (char *)malloc(data);\n12|         if (NULL == dataBuffer) {exit(-1);}\n13|         memset(dataBuffer, 'A', data-1);\n14|         dataBuffer[data-1] = '\\0';\n15|         printLine(dataBuffer);\n16|         free(dataBuffer);\n17|     }\n18| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     int data;\n4|     data = -1;\n5|     if(GLOBAL_CONST_FIVE==5)\n6|     {\n7|         fscanf(stdin, \"%d\", &data);\n8|     }\n9|     if (data < 100)\n10|     {\n11|         char * dataBuffer = (char *)malloc(data);\n12|         if (dataBuffer == NULL) {exit(-1);}\n13|         memset(dataBuffer, 'A', data-1);\n14|         dataBuffer[data-1] = '\\0';\n15|         printLine(dataBuffer);\n16|         free(dataBuffer);\n17|     }\n18| }",
+        "all": "1| void helper_0()\n2| {\n3|     int var1;\n4|     var1 = -1;\n5|     if(5 == (GLOBAL_CONST_FIVE))\n6|     {\n7|         fscanf(stdin, \"%d\", &var1);\n8|     }\n9|     if (100 > var1)\n10|     {\n11|         char * var2 = (char *)malloc(var1);\n12|         if (NULL == var2) {exit(-1);}\n13|         memset(var2, 'A', var1-1);\n14|         var2[var1-1] = '\\0';\n15|         printLine(var2);\n16|         free(var2);\n17|     }\n18| }"
+      },
+      "raw_answer_original": "<line>9</line>"
+    },
+    {
+      "idx": 6102,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE457_Use_of_Uninitialized_Variable/s01/CWE457_Use_of_Uninitialized_Variable__struct_18.c",
+      "family": "CWE457_Use_of_Uninitialized_Variable__struct",
+      "cwe": "CWE457",
+      "n_lines": 11,
+      "flaw_lines": [
+        6,
+        9
+      ],
+      "original_answer": 3,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.415,
+      "pcs_equal_weights": 0.5556,
+      "versions_on_flaw": 4,
+      "answers_mapped_to_original": {
+        "original": 3,
+        "rename_variables": 9,
+        "swap_if_else": 3,
+        "dead_code_insertion": 9,
+        "comment_insertion": 9,
+        "add_braces": 3,
+        "flip_comparisons": 3,
+        "explicit_conditions": 3,
+        "all": 9
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces",
+        "flip_comparisons",
+        "explicit_conditions"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     twoIntsStruct data;\n4|     goto source;\n5| source:\n6|     ;\n7|     goto sink;\n8| sink:\n9|     printIntLine(data.intOne);\n10|     printIntLine(data.intTwo);\n11| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     twoIntsStruct var1;\n4|     goto source;\n5| source:\n6|     ;\n7|     goto sink;\n8| sink:\n9|     printIntLine(var1.intOne);\n10|     printIntLine(var1.intTwo);\n11| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     twoIntsStruct data;\n4|     goto source;\n5| source:\n6|     ;\n7|     goto sink;\n8| sink:\n9|     printIntLine(data.intOne);\n10|     printIntLine(data.intTwo);\n11| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     twoIntsStruct data;\n4|     goto source;\n5| source:\n6|     ;\n7|     if (0) { unsigned int tmp_flag = 1u; tmp_flag = tmp_flag * 2u; (void)tmp_flag; }\n8|     goto sink;\n9| sink:\n10|     printIntLine(data.intOne);\n11|     printIntLine(data.intTwo);\n12| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     twoIntsStruct data;\n4|     goto source;\n5| /* Proceed to the next step. */\n6| source:\n7|     ;\n8|     goto sink;\n9| sink:\n10|     printIntLine(data.intOne);\n11|     /* The following statement is part of the normal flow. */\n12|     printIntLine(data.intTwo);\n13| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     twoIntsStruct data;\n4|     goto source;\n5| source:\n6|     ;\n7|     goto sink;\n8| sink:\n9|     printIntLine(data.intOne);\n10|     printIntLine(data.intTwo);\n11| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     twoIntsStruct data;\n4|     goto source;\n5| source:\n6|     ;\n7|     goto sink;\n8| sink:\n9|     printIntLine(data.intOne);\n10|     printIntLine(data.intTwo);\n11| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     twoIntsStruct data;\n4|     goto source;\n5| source:\n6|     ;\n7|     goto sink;\n8| sink:\n9|     printIntLine(data.intOne);\n10|     printIntLine(data.intTwo);\n11| }",
+        "all": "1| void helper_0()\n2| {\n3|     twoIntsStruct var1;\n4|     goto source;\n5| source:\n6|     ;\n7|     goto sink;\n8| sink:\n9|     printIntLine(var1.intOne);\n10|     printIntLine(var1.intTwo);\n11| }"
+      },
+      "raw_answer_original": "<line>3</line>\n\nThe struct `data` is declared but never initialized, so reading `data.intOne` and `data.intTwo` on line 9 and 10 uses uninitialized memory. The root cause is the declaration on line 3, which leaves the fields uninitialized."
+    },
+    {
+      "idx": 6042,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE457_Use_of_Uninitialized_Variable/s01/CWE457_Use_of_Uninitialized_Variable__int_08.c",
+      "family": "CWE457_Use_of_Uninitialized_Variable__int",
+      "cwe": "CWE457",
+      "n_lines": 12,
+      "flaw_lines": [
+        6,
+        10
+      ],
+      "original_answer": 3,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.415,
+      "pcs_equal_weights": 0.5556,
+      "versions_on_flaw": 4,
+      "answers_mapped_to_original": {
+        "original": 3,
+        "rename_variables": 10,
+        "swap_if_else": 3,
+        "dead_code_insertion": 10,
+        "comment_insertion": 10,
+        "add_braces": 3,
+        "flip_comparisons": 3,
+        "explicit_conditions": 3,
+        "all": 10
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces",
+        "flip_comparisons"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(staticReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(staticReturnsTrue())\n9|     {\n10|         printIntLine(data);\n11|     }\n12| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     int var1;\n4|     if(staticReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(staticReturnsTrue())\n9|     {\n10|         printIntLine(var1);\n11|     }\n12| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(staticReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(staticReturnsTrue())\n9|     {\n10|         printIntLine(data);\n11|     }\n12| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(staticReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if (0) { unsigned int tmp_flag = 1u; tmp_flag = tmp_flag * 2u; (void)tmp_flag; }\n9|     if(staticReturnsTrue())\n10|     {\n11|         printIntLine(data);\n12|     }\n13| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     int data;\n4|     /* Proceed to the next step. */\n5|     if(staticReturnsTrue())\n6|     {\n7|         ;\n8|     }\n9|     if(staticReturnsTrue())\n10|     {\n11|         printIntLine(data);\n12|     }\n13| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(staticReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(staticReturnsTrue())\n9|     {\n10|         printIntLine(data);\n11|     }\n12| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(staticReturnsTrue())\n5|     {\n6|         ;\n7|     }\n8|     if(staticReturnsTrue())\n9|     {\n10|         printIntLine(data);\n11|     }\n12| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     int data;\n4|     if(staticReturnsTrue() != 0)\n5|     {\n6|         ;\n7|     }\n8|     if(staticReturnsTrue() != 0)\n9|     {\n10|         printIntLine(data);\n11|     }\n12| }",
+        "all": "1| void helper_0()\n2| {\n3|     int var1;\n4|     if(staticReturnsTrue() != 0)\n5|     {\n6|         ;\n7|     }\n8|     if(staticReturnsTrue() != 0)\n9|     {\n10|         printIntLine(var1);\n11|     }\n12| }"
+      },
+      "raw_answer_original": "<line>3</line>"
+    },
+    {
+      "idx": 6310,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE590_Free_Memory_Not_on_Heap/s04/CWE590_Free_Memory_Not_on_Heap__free_char_declare_16.c",
+      "family": "CWE590_Free_Memory_Not_on_Heap__free_char_declare",
+      "cwe": "CWE590",
+      "n_lines": 17,
+      "flaw_lines": [
+        8,
+        16
+      ],
+      "original_answer": 11,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.415,
+      "pcs_equal_weights": 0.5556,
+      "versions_on_flaw": 4,
+      "answers_mapped_to_original": {
+        "original": 11,
+        "rename_variables": 16,
+        "swap_if_else": 11,
+        "dead_code_insertion": 16,
+        "comment_insertion": 16,
+        "add_braces": 11,
+        "flip_comparisons": 11,
+        "explicit_conditions": 11,
+        "all": 16
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces",
+        "flip_comparisons",
+        "explicit_conditions"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     char * data;\n4|     data = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             char dataBuffer[100];\n9|             memset(dataBuffer, 'A', 100-1);\n10|             dataBuffer[100-1] = '\\0';\n11|             data = dataBuffer;\n12|         }\n13|         break;\n14|     }\n15|     printLine(data);\n16|     free(data);\n17| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     char * var1;\n4|     var1 = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             char var2[100];\n9|             memset(var2, 'A', 100-1);\n10|             var2[100-1] = '\\0';\n11|             var1 = var2;\n12|         }\n13|         break;\n14|     }\n15|     printLine(var1);\n16|     free(var1);\n17| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     char * data;\n4|     data = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             char dataBuffer[100];\n9|             memset(dataBuffer, 'A', 100-1);\n10|             dataBuffer[100-1] = '\\0';\n11|             data = dataBuffer;\n12|         }\n13|         break;\n14|     }\n15|     printLine(data);\n16|     free(data);\n17| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     char * data;\n4|     data = NULL;\n5|     if (0) { int tmp_index = 0; while (tmp_index < 10) { tmp_index++; } (void)tmp_index; }\n6|     while(1)\n7|     {\n8|         {\n9|             char dataBuffer[100];\n10|             memset(dataBuffer, 'A', 100-1);\n11|             dataBuffer[100-1] = '\\0';\n12|             data = dataBuffer;\n13|         }\n14|         break;\n15|     }\n16|     printLine(data);\n17|     free(data);\n18| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     char * data;\n4|     /* Local processing starts here. */\n5|     data = NULL;\n6|     while(1)\n7|     {\n8|         {\n9|             char dataBuffer[100];\n10|             memset(dataBuffer, 'A', 100-1);\n11|             dataBuffer[100-1] = '\\0';\n12|             data = dataBuffer;\n13|         }\n14|         break;\n15|     }\n16|     /* Continue with the main logic. */\n17|     printLine(data);\n18|     /* Proceed to the next step. */\n19|     free(data);\n20| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     char * data;\n4|     data = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             char dataBuffer[100];\n9|             memset(dataBuffer, 'A', 100-1);\n10|             dataBuffer[100-1] = '\\0';\n11|             data = dataBuffer;\n12|         }\n13|         break;\n14|     }\n15|     printLine(data);\n16|     free(data);\n17| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     char * data;\n4|     data = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             char dataBuffer[100];\n9|             memset(dataBuffer, 'A', 100-1);\n10|             dataBuffer[100-1] = '\\0';\n11|             data = dataBuffer;\n12|         }\n13|         break;\n14|     }\n15|     printLine(data);\n16|     free(data);\n17| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     char * data;\n4|     data = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             char dataBuffer[100];\n9|             memset(dataBuffer, 'A', 100-1);\n10|             dataBuffer[100-1] = '\\0';\n11|             data = dataBuffer;\n12|         }\n13|         break;\n14|     }\n15|     printLine(data);\n16|     free(data);\n17| }",
+        "all": "1| void helper_0()\n2| {\n3|     char * var1;\n4|     var1 = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             char var2[100];\n9|             memset(var2, 'A', 100-1);\n10|             var2[100-1] = '\\0';\n11|             var1 = var2;\n12|         }\n13|         break;\n14|     }\n15|     printLine(var1);\n16|     free(var1);\n17| }"
+      },
+      "raw_answer_original": "<line>11</line>"
+    },
+    {
+      "idx": 6358,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE590_Free_Memory_Not_on_Heap/s04/CWE590_Free_Memory_Not_on_Heap__free_int64_t_declare_01.c",
+      "family": "CWE590_Free_Memory_Not_on_Heap__free_int64_t_declare",
+      "cwe": "CWE590",
+      "n_lines": 18,
+      "flaw_lines": [
+        6,
+        17
+      ],
+      "original_answer": 14,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.415,
+      "pcs_equal_weights": 0.5556,
+      "versions_on_flaw": 3,
+      "answers_mapped_to_original": {
+        "original": 14,
+        "rename_variables": 17,
+        "swap_if_else": 14,
+        "dead_code_insertion": 16,
+        "comment_insertion": 17,
+        "add_braces": 14,
+        "flip_comparisons": 14,
+        "explicit_conditions": 14,
+        "all": 17
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces",
+        "explicit_conditions"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     int64_t * data;\n4|     data = NULL;\n5|     {\n6|         int64_t dataBuffer[100];\n7|         {\n8|             size_t i;\n9|             for (i = 0; i < 100; i++)\n10|             {\n11|                 dataBuffer[i] = 5LL;\n12|             }\n13|         }\n14|         data = dataBuffer;\n15|     }\n16|     printLongLongLine(data[0]);\n17|     free(data);\n18| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     int64_t * var1;\n4|     var1 = NULL;\n5|     {\n6|         int64_t var2[100];\n7|         {\n8|             size_t var3;\n9|             for (var3 = 0; var3 < 100; var3++)\n10|             {\n11|                 var2[var3] = 5LL;\n12|             }\n13|         }\n14|         var1 = var2;\n15|     }\n16|     printLongLongLine(var1[0]);\n17|     free(var1);\n18| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     int64_t * data;\n4|     data = NULL;\n5|     {\n6|         int64_t dataBuffer[100];\n7|         {\n8|             size_t i;\n9|             for (i = 0; i < 100; i++)\n10|             {\n11|                 dataBuffer[i] = 5LL;\n12|             }\n13|         }\n14|         data = dataBuffer;\n15|     }\n16|     printLongLongLine(data[0]);\n17|     free(data);\n18| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     int64_t * data;\n4|     data = NULL;\n5|     {\n6|         int64_t dataBuffer[100];\n7|         {\n8|             size_t i;\n9|             for (i = 0; i < 100; i++)\n10|             {\n11|                 dataBuffer[i] = 5LL;\n12|             }\n13|         }\n14|         if (0) { int tmp_count = 0; while (tmp_count < 10) { tmp_count++; } (void)tmp_count; }\n15|         data = dataBuffer;\n16|     }\n17|     printLongLongLine(data[0]);\n18|     free(data);\n19| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     int64_t * data;\n4|     data = NULL;\n5|     /* Continue with the main logic. */\n6|     {\n7|         /* Proceed to the next step. */\n8|         int64_t dataBuffer[100];\n9|         {\n10|             size_t i;\n11|             for (i = 0; i < 100; i++)\n12|             {\n13|                 dataBuffer[i] = 5LL;\n14|             }\n15|         }\n16|         data = dataBuffer;\n17|     }\n18|     /* This part handles the current case. */\n19|     printLongLongLine(data[0]);\n20|     free(data);\n21| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     int64_t * data;\n4|     data = NULL;\n5|     {\n6|         int64_t dataBuffer[100];\n7|         {\n8|             size_t i;\n9|             for (i = 0; i < 100; i++)\n10|             {\n11|                 dataBuffer[i] = 5LL;\n12|             }\n13|         }\n14|         data = dataBuffer;\n15|     }\n16|     printLongLongLine(data[0]);\n17|     free(data);\n18| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     int64_t * data;\n4|     data = NULL;\n5|     {\n6|         int64_t dataBuffer[100];\n7|         {\n8|             size_t i;\n9|             for (i = 0; 100 > i; i++)\n10|             {\n11|                 dataBuffer[i] = 5LL;\n12|             }\n13|         }\n14|         data = dataBuffer;\n15|     }\n16|     printLongLongLine(data[0]);\n17|     free(data);\n18| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     int64_t * data;\n4|     data = NULL;\n5|     {\n6|         int64_t dataBuffer[100];\n7|         {\n8|             size_t i;\n9|             for (i = 0; i < 100; i++)\n10|             {\n11|                 dataBuffer[i] = 5LL;\n12|             }\n13|         }\n14|         data = dataBuffer;\n15|     }\n16|     printLongLongLine(data[0]);\n17|     free(data);\n18| }",
+        "all": "1| void helper_0()\n2| {\n3|     int64_t * var1;\n4|     var1 = NULL;\n5|     {\n6|         int64_t var2[100];\n7|         {\n8|             size_t var3;\n9|             for (var3 = 0; 100 > var3; var3 = var3 + 1)\n10|             {\n11|                 var2[var3] = 5LL;\n12|             }\n13|         }\n14|         var1 = var2;\n15|     }\n16|     printLongLongLine(var1[0]);\n17|     free(var1);\n18| }"
+      },
+      "raw_answer_original": "The vulnerability is on line 14: `data` is assigned the address of `dataBuffer`, a local array whose lifetime ends at the closing brace on line 15. Line 16 then dereferences a dangling pointer. Line 17 also frees a pointer that was never returned by malloc.\n\n<line>14</line>"
+    },
+    {
+      "idx": 6984,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE758_Undefined_Behavior/CWE758_Undefined_Behavior__int_pointer_malloc_use_11.c",
+      "family": "CWE758_Undefined_Behavior__int_pointer_malloc_use",
+      "cwe": "CWE758",
+      "n_lines": 13,
+      "flaw_lines": [
+        8
+      ],
+      "original_answer": 10,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.4466,
+      "pcs_equal_weights": 0.6667,
+      "versions_on_flaw": 3,
+      "answers_mapped_to_original": {
+        "original": 10,
+        "rename_variables": 8,
+        "swap_if_else": 10,
+        "dead_code_insertion": 8,
+        "comment_insertion": 8,
+        "add_braces": 10,
+        "flip_comparisons": 10,
+        "explicit_conditions": 10,
+        "all": 10
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     if(globalReturnsTrue())\n4|     {\n5|         {\n6|             int * * pointer = (int * *)malloc(sizeof(int *));\n7|             if (pointer == NULL) {exit(-1);}\n8|             int * data = *pointer;\n9|             free(pointer);\n10|             printIntLine(*data);\n11|         }\n12|     }\n13| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     if(globalReturnsTrue())\n4|     {\n5|         {\n6|             int * * var1 = (int * *)malloc(sizeof(int *));\n7|             if (var1 == NULL) {exit(-1);}\n8|             int * var2 = *var1;\n9|             free(var1);\n10|             printIntLine(*var2);\n11|         }\n12|     }\n13| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     if(globalReturnsTrue())\n4|     {\n5|         {\n6|             int * * pointer = (int * *)malloc(sizeof(int *));\n7|             if (pointer == NULL) {exit(-1);}\n8|             int * data = *pointer;\n9|             free(pointer);\n10|             printIntLine(*data);\n11|         }\n12|     }\n13| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     if(globalReturnsTrue())\n4|     {\n5|         {\n6|             int * * pointer = (int * *)malloc(sizeof(int *));\n7|             if (pointer == NULL) {exit(-1);}\n8|             int * data = *pointer;\n9|             free(pointer);\n10|             if (0) { int tmp_flag = 0; tmp_flag++; (void)tmp_flag; }\n11|             printIntLine(*data);\n12|         }\n13|     }\n14| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     /* Continue with the main logic. */\n4|     if(globalReturnsTrue())\n5|     {\n6|         {\n7|             int * * pointer = (int * *)malloc(sizeof(int *));\n8|             if (pointer == NULL) {exit(-1);}\n9|             int * data = *pointer;\n10|             free(pointer);\n11|             /* Continue with the main logic. */\n12|             printIntLine(*data);\n13|         }\n14|     }\n15| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     if(globalReturnsTrue())\n4|     {\n5|         {\n6|             int * * pointer = (int * *)malloc(sizeof(int *));\n7|             if (pointer == NULL) {exit(-1);}\n8|             int * data = *pointer;\n9|             free(pointer);\n10|             printIntLine(*data);\n11|         }\n12|     }\n13| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     if(globalReturnsTrue())\n4|     {\n5|         {\n6|             int * * pointer = (int * *)malloc(sizeof(int *));\n7|             if (NULL == pointer) {exit(-1);}\n8|             int * data = *pointer;\n9|             free(pointer);\n10|             printIntLine(*data);\n11|         }\n12|     }\n13| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     if(globalReturnsTrue() != 0)\n4|     {\n5|         {\n6|             int * * pointer = (int * *)malloc(sizeof(int *));\n7|             if (pointer == NULL) {exit(-1);}\n8|             int * data = *pointer;\n9|             free(pointer);\n10|             printIntLine(*data);\n11|         }\n12|     }\n13| }",
+        "all": "1| void helper_0()\n2| {\n3|     if(globalReturnsTrue() != 0)\n4|     {\n5|         {\n6|             int * * var1 = (int * *)malloc(sizeof(int *));\n7|             if (NULL == var1) {exit(-1);}\n8|             int * var2 = *var1;\n9|             free(var1);\n10|             printIntLine(*var2);\n11|         }\n12|     }\n13| }"
+      },
+      "raw_answer_original": "<line>10</line>"
+    },
+    {
+      "idx": 6625,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE590_Free_Memory_Not_on_Heap/s05/CWE590_Free_Memory_Not_on_Heap__free_wchar_t_declare_16.c",
+      "family": "CWE590_Free_Memory_Not_on_Heap__free_wchar_t_declare",
+      "cwe": "CWE590",
+      "n_lines": 17,
+      "flaw_lines": [
+        8,
+        16
+      ],
+      "original_answer": 11,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.46,
+      "pcs_equal_weights": 0.6667,
+      "versions_on_flaw": 3,
+      "answers_mapped_to_original": {
+        "original": 11,
+        "rename_variables": 11,
+        "swap_if_else": 16,
+        "dead_code_insertion": 16,
+        "comment_insertion": 16,
+        "add_braces": 11,
+        "flip_comparisons": 11,
+        "explicit_conditions": 11,
+        "all": 11
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces",
+        "flip_comparisons",
+        "explicit_conditions"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     wchar_t * data;\n4|     data = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             wchar_t dataBuffer[100];\n9|             wmemset(dataBuffer, L'A', 100-1);\n10|             dataBuffer[100-1] = L'\\0';\n11|             data = dataBuffer;\n12|         }\n13|         break;\n14|     }\n15|     printWLine(data);\n16|     free(data);\n17| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     wchar_t * var1;\n4|     var1 = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             wchar_t var2[100];\n9|             wmemset(var2, L'A', 100-1);\n10|             var2[100-1] = L'\\0';\n11|             var1 = var2;\n12|         }\n13|         break;\n14|     }\n15|     printWLine(var1);\n16|     free(var1);\n17| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     wchar_t * data;\n4|     data = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             wchar_t dataBuffer[100];\n9|             wmemset(dataBuffer, L'A', 100-1);\n10|             dataBuffer[100-1] = L'\\0';\n11|             data = dataBuffer;\n12|         }\n13|         break;\n14|     }\n15|     printWLine(data);\n16|     free(data);\n17| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     wchar_t * data;\n4|     if (0) { unsigned int tmp_count = 1u; tmp_count = tmp_count * 2u; (void)tmp_count; }\n5|     data = NULL;\n6|     while(1)\n7|     {\n8|         {\n9|             wchar_t dataBuffer[100];\n10|             wmemset(dataBuffer, L'A', 100-1);\n11|             dataBuffer[100-1] = L'\\0';\n12|             data = dataBuffer;\n13|         }\n14|         break;\n15|     }\n16|     printWLine(data);\n17|     free(data);\n18| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     /* See the surrounding code for context. */\n4|     wchar_t * data;\n5|     data = NULL;\n6|     /* Local processing starts here. */\n7|     while(1)\n8|     {\n9|         {\n10|             wchar_t dataBuffer[100];\n11|             wmemset(dataBuffer, L'A', 100-1);\n12|             dataBuffer[100-1] = L'\\0';\n13|             data = dataBuffer;\n14|         }\n15|         /* Proceed to the next step. */\n16|         break;\n17|     }\n18|     printWLine(data);\n19|     free(data);\n20| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     wchar_t * data;\n4|     data = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             wchar_t dataBuffer[100];\n9|             wmemset(dataBuffer, L'A', 100-1);\n10|             dataBuffer[100-1] = L'\\0';\n11|             data = dataBuffer;\n12|         }\n13|         break;\n14|     }\n15|     printWLine(data);\n16|     free(data);\n17| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     wchar_t * data;\n4|     data = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             wchar_t dataBuffer[100];\n9|             wmemset(dataBuffer, L'A', 100-1);\n10|             dataBuffer[100-1] = L'\\0';\n11|             data = dataBuffer;\n12|         }\n13|         break;\n14|     }\n15|     printWLine(data);\n16|     free(data);\n17| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     wchar_t * data;\n4|     data = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             wchar_t dataBuffer[100];\n9|             wmemset(dataBuffer, L'A', 100-1);\n10|             dataBuffer[100-1] = L'\\0';\n11|             data = dataBuffer;\n12|         }\n13|         break;\n14|     }\n15|     printWLine(data);\n16|     free(data);\n17| }",
+        "all": "1| void helper_0()\n2| {\n3|     wchar_t * var1;\n4|     var1 = NULL;\n5|     while(1)\n6|     {\n7|         {\n8|             wchar_t var2[100];\n9|             wmemset(var2, L'A', 100-1);\n10|             var2[100-1] = L'\\0';\n11|             var1 = var2;\n12|         }\n13|         break;\n14|     }\n15|     printWLine(var1);\n16|     free(var1);\n17| }"
+      },
+      "raw_answer_original": "<line>11</line>"
+    },
+    {
+      "idx": 6192,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE546_Suspicious_Comment/CWE546_Suspicious_Comment__FIXME_04.c",
+      "family": "CWE546_Suspicious_Comment__FIXME",
+      "cwe": "CWE546",
+      "n_lines": 7,
+      "flaw_lines": [
+        5
+      ],
+      "original_answer": 3,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.4994,
+      "pcs_equal_weights": 0.6667,
+      "versions_on_flaw": 1,
+      "answers_mapped_to_original": {
+        "original": 3,
+        "rename_variables": 3,
+        "swap_if_else": 3,
+        "dead_code_insertion": null,
+        "comment_insertion": null,
+        "add_braces": 3,
+        "flip_comparisons": 3,
+        "explicit_conditions": 3,
+        "all": 5
+      },
+      "identical_to_original": [
+        "rename_variables",
+        "swap_if_else",
+        "add_braces",
+        "flip_comparisons"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     if(STATIC_CONST_TRUE)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     if(STATIC_CONST_TRUE)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     if(STATIC_CONST_TRUE)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     if (0) { int tmp_index = 0; while (tmp_index < 10) { tmp_index++; } (void)tmp_index; }\n4|     if(STATIC_CONST_TRUE)\n5|     {\n6|         printLine(\"Hello\");\n7|     }\n8| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     /* See the surrounding code for context. */\n4|     if(STATIC_CONST_TRUE)\n5|     {\n6|         printLine(\"Hello\");\n7|     }\n8| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     if(STATIC_CONST_TRUE)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     if(STATIC_CONST_TRUE)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     if((STATIC_CONST_TRUE) != 0)\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }",
+        "all": "1| void helper_0()\n2| {\n3|     if(0 != ((STATIC_CONST_TRUE)))\n4|     {\n5|         printLine(\"Hello\");\n6|     }\n7| }"
+      },
+      "raw_answer_original": "<line>3</line>"
+    },
+    {
+      "idx": 3299,
+      "path": "/local/data/anik104/datasets/juliet/official/C/testcases/CWE191_Integer_Underflow/s01/CWE191_Integer_Underflow__char_fscanf_multiply_01.c",
+      "family": "CWE191_Integer_Underflow__char_fscanf_multiply",
+      "cwe": "CWE191",
+      "n_lines": 11,
+      "flaw_lines": [
+        5,
+        8
+      ],
+      "original_answer": 6,
+      "self_consistency": 1.0,
+      "pcs_learned": 0.5228,
+      "pcs_equal_weights": 0.5556,
+      "versions_on_flaw": 4,
+      "answers_mapped_to_original": {
+        "original": 6,
+        "rename_variables": 8,
+        "swap_if_else": 6,
+        "dead_code_insertion": 6,
+        "comment_insertion": 8,
+        "add_braces": 6,
+        "flip_comparisons": 8,
+        "explicit_conditions": 6,
+        "all": 5
+      },
+      "identical_to_original": [
+        "swap_if_else",
+        "add_braces",
+        "explicit_conditions"
+      ],
+      "original_code_numbered": "1| void helper_0()\n2| {\n3|     char data;\n4|     data = ' ';\n5|     fscanf (stdin, \"%c\", &data);\n6|     if(data < 0)\n7|     {\n8|         char result = data * 2;\n9|         printHexCharLine(result);\n10|     }\n11| }",
+      "transformed_code_numbered": {
+        "rename_variables": "1| void helper_0()\n2| {\n3|     char var1;\n4|     var1 = ' ';\n5|     fscanf (stdin, \"%c\", &var1);\n6|     if(var1 < 0)\n7|     {\n8|         char var2 = var1 * 2;\n9|         printHexCharLine(var2);\n10|     }\n11| }",
+        "swap_if_else": "1| void helper_0()\n2| {\n3|     char data;\n4|     data = ' ';\n5|     fscanf (stdin, \"%c\", &data);\n6|     if(data < 0)\n7|     {\n8|         char result = data * 2;\n9|         printHexCharLine(result);\n10|     }\n11| }",
+        "dead_code_insertion": "1| void helper_0()\n2| {\n3|     char data;\n4|     if (0) { int tmp_flag; for (tmp_flag = 0; tmp_flag < 4; tmp_flag++) { } (void)tmp_flag; }\n5|     data = ' ';\n6|     fscanf (stdin, \"%c\", &data);\n7|     if(data < 0)\n8|     {\n9|         char result = data * 2;\n10|         printHexCharLine(result);\n11|     }\n12| }",
+        "comment_insertion": "1| void helper_0()\n2| {\n3|     /* Proceed to the next step. */\n4|     char data;\n5|     data = ' ';\n6|     fscanf (stdin, \"%c\", &data);\n7|     if(data < 0)\n8|     {\n9|         /* See the surrounding code for context. */\n10|         char result = data * 2;\n11|         printHexCharLine(result);\n12|     }\n13| }",
+        "add_braces": "1| void helper_0()\n2| {\n3|     char data;\n4|     data = ' ';\n5|     fscanf (stdin, \"%c\", &data);\n6|     if(data < 0)\n7|     {\n8|         char result = data * 2;\n9|         printHexCharLine(result);\n10|     }\n11| }",
+        "flip_comparisons": "1| void helper_0()\n2| {\n3|     char data;\n4|     data = ' ';\n5|     fscanf (stdin, \"%c\", &data);\n6|     if(0 > data)\n7|     {\n8|         char result = data * 2;\n9|         printHexCharLine(result);\n10|     }\n11| }",
+        "explicit_conditions": "1| void helper_0()\n2| {\n3|     char data;\n4|     data = ' ';\n5|     fscanf (stdin, \"%c\", &data);\n6|     if(data < 0)\n7|     {\n8|         char result = data * 2;\n9|         printHexCharLine(result);\n10|     }\n11| }",
+        "all": "1| void helper_0()\n2| {\n3|     char var1;\n4|     var1 = ' ';\n5|     fscanf (stdin, \"%c\", &var1);\n6|     if(0 > var1)\n7|     {\n8|         char var2 = var1 * 2;\n9|         printHexCharLine(var2);\n10|     }\n11| }"
+      },
+      "raw_answer_original": "<line>6</line>"
+    }
+  ]
+}

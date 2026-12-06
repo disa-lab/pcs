@@ -1,0 +1,17 @@
+# Recomputing the tables from the recorded replies (reproduce.sh)
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+pyarrow>=16
+tree-sitter>=0.23
+tree-sitter-c>=0.23
+tree-sitter-cpp>=0.23
+# Collecting new model replies (api_run.py, api_baselines.py)
+requests>=2.31
+# Rebuilding the datasets (make_split.py, make_dedup.py, make_fresh.py, build_secvuleval_variants.ipynb)
+datasets>=3.0
+# Regenerating the text rewrites M1-M3: text_mr_b3.py uses requests (above); the first version's rewrites
+# (text_study.py mr) need a GPU and:
+# torch>=2.4
+# transformers>=4.45
