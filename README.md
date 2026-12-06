@@ -1,4 +1,4 @@
-# Perceived Confidence Scoring (PCS): reproduction package
+# Perceived Confidence Scoring of Black-Box LLMs with Metamorphic Relations
 
 Code, data and recorded model replies behind the results of *Perceived Confidence Scoring of Black-Box LLMs with
 Metamorphic Relations*. Every table and the motivating example can be recomputed **without API calls**, on a CPU.
