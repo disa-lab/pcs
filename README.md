@@ -1,4 +1,4 @@
-# Reproduction package: Perceived Confidence Scoring of Black-Box LLMs with Metamorphic Relations
+# Perceived Confidence Scoring of Black-Box LLMs with Metamorphic Relations
 
 This package contains the code, data and recorded model replies behind the paper's results (TOSEM submission). It
 can recompute every table and the motivating example **without API calls**, on a CPU.
